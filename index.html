@@ -3,11 +3,233 @@ index.html
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Meu Site</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodBrand AI - Protótipo Avançado</title>
+  
+  <!-- Chart.js para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #f0f2f5, #d9e4f5);
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #ffffff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      width: 90%;
+      max-width: 500px;
+      margin-top: 50px;
+      text-align: center;
+      animation: fadeIn 1s ease;
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+    }
+
+    input[type="file"] {
+      margin: 15px 0;
+      padding: 10px;
+    }
+
+    .button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #45a049;
+    }
+
+    .analysis {
+      display: none;
+      margin-top: 30px;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    canvas {
+      margin: 20px 0;
+    }
+
+    .insights {
+      text-align: left;
+      background: #fff3e0;
+      padding: 15px;
+      border-radius: 15px;
+      animation: slideUp 1s ease;
+    }
+
+    .insights p {
+      margin: 8px 0;
+      font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    @keyframes slideUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+    @media (max-width: 600px) {
+      .container {
+        width: 90%;
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 1.8rem;
+      }
+
+      .button {
+        width: 100%;
+        padding: 15px 0;
+      }
+
+      input[type="file"] {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      canvas {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  </style>
 </head>
 <body>
-  <h1>Olá! Meu site está no ar!</h1>
-  <p>Este é o meu primeiro site publicado na Vercel.</p>
+
+  <div class="container">
+    <h1>MoodBrand AI</h1>
+    <p>Simulação avançada de análise de vídeo e insights de marca</p>
+    <p>(esse não é o projeto final, é apenas uma demonstração)</p>
+
+    <input type="file" id="videoUpload" accept="video/*" aria-label="Enviar vídeo para análise"><br />
+    <button class="button" id="analyzeButton" onclick="analyzeVideo()" aria-label="Analisar vídeo">Analisar Vídeo</button>
+
+    <div class="analysis" id="analysisSection">
+      <h2>Emoções Detectadas</h2>
+      <canvas id="emotionChart" width="400" height="400"></canvas>
+
+      <h2>Insights</h2>
+      <div class="insights" id="insightsBox">
+        <!-- Insights serão inseridos aqui -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let chartInstance = null;
+
+    function analyzeVideo() {
+      const upload = document.getElementById('videoUpload').files;
+      const button = document.getElementById('analyzeButton');
+
+      if (upload.length === 0) {
+        alert("Por favor, envie um vídeo para análise.");
+        return;
+      }
+
+      // Feedback de carregamento
+      button.textContent = "Analisando...";
+      button.disabled = true;
+
+      setTimeout(() => {
+        // Mostra a seção de análise
+        const analysis = document.getElementById('analysisSection');
+        analysis.style.display = 'block';
+
+        // Simula dados de emoções
+        const emotions = {
+          "Alegria": Math.floor(Math.random() * 60 + 20),
+          "Surpresa": Math.floor(Math.random() * 20 + 5),
+          "Neutro": Math.floor(Math.random() * 20 + 5),
+          "Tristeza": Math.floor(Math.random() * 10),
+          "Raiva": Math.floor(Math.random() * 5)
+        };
+
+        // Destroi gráfico anterior, se existir
+        if (chartInstance) {
+          chartInstance.destroy();
+        }
+
+        const ctx = document.getElementById('emotionChart').getContext('2d');
+        chartInstance = new Chart(ctx, {
+          type: 'pie',
+          data: {
+            labels: Object.keys(emotions),
+            datasets: [{
+              label: 'Emoções',
+              data: Object.values(emotions),
+              backgroundColor: [
+                '#FFEB3B',
+                '#800080',
+                '#9E9E9E',
+                '#2196F3',
+                '#F44336'
+              ],
+              borderWidth: 1
+            }]
+          },
+          options: {
+            responsive: true,
+            plugins: {
+              legend: {
+                position: 'bottom'
+              }
+            }
+          }
+        });
+
+        // Simula insights
+        const insights = [
+          "Conteúdo mais divertido gera maior engajamento.",
+          "Aumentar o tempo de exposição do produto.",
+          "Público reage melhor a cores vibrantes e música animada.",
+          "Testar diferentes estilos de narrativa para cada segmento de público.",
+          "Inserir chamadas de ação mais claras no início do vídeo."
+        ];
+
+        const insightsBox = document.getElementById('insightsBox');
+        insightsBox.innerHTML = "";
+        insights.forEach(insight => {
+          const p = document.createElement('p');
+          p.textContent = "• " + insight;
+          insightsBox.appendChild(p);
+        });
+
+        // Restaura botão
+        button.textContent = "Analisar Vídeo";
+        button.disabled = false;
+
+      }, 1500);
+    }
+  </script>
+
 </body>
 </html>
